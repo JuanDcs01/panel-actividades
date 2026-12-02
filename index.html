@@ -2,7 +2,9 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Panel de actividades</title>
+    <link rel="stylesheet" href="css/style.css">
   </head>
   <body>
     <header>
@@ -11,31 +13,40 @@
 
     <main>
       <section>
-        <h2>Tareas de hoy</h2>
-        <ul>
-          <li>Comprar café <span class="badge-prioridad">alta</span></li>
-          <li>Preparar el informe <span class="badge-prioridad">media</span></li>
-        </ul>
+          <h2>Nueva tarea</h2>
+            <form>
+              <div class="form-body">
+                <div class="field">
+                  <label for="titulo">Título de la tarea</label>
+                  <input type="text" id="titulo" required maxlength="80">
+                </div>
+
+                <div class="field">
+                  <label for="descripcion">Descripción</label>
+                  <textarea id="descripcion"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="prioridad">Prioridad</label>
+                  <select id="prioridad">
+                    <option>baja</option>
+                    <option>media</option>
+                    <option>alta</option>
+                  </select>
+                </div>
+
+                <button>Crear tarea</button>
+              </div>
+            </form>
+          </div>
       </section>
 
       <section>
-        <h2>Nueva tarea</h2>
-        <form>
-          <label for="titulo">Título de la tarea</label>
-          <input type="text" id="titulo" required maxlength="80">
-
-          <label for="descripcion">Descripción</label>
-          <textarea id="descripcion"></textarea>
-
-          <label for="prioridad">Prioridad</label>
-          <select id="prioridad">
-            <option>baja</option>
-            <option>media</option>
-            <option>alta</option>
-          </select>
-
-          <button>Crear tarea</button>
-        </form>
+        <h2>Tareas de hoy</h2>
+        <ul class="task-list">
+          <li>Comprar café <span class="badge-prioridad">alta</span></li>
+          <li>Preparar el informe <span class="badge-prioridad">media</span></li>
+        </ul>
       </section>
     </main>
 
