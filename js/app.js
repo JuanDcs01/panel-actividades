@@ -1,7 +1,7 @@
 // La lista de tareas: un arreglo de objetos.
 const tareas = [
-  { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Leer", prioridad: "baja", estado: "completada" },
+//   { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
+//   { titulo: "Leer", prioridad: "baja", estado: "completada" },
 ];
 
 // ¿Es válido el título? (entre 3 y 80 caracteres)
@@ -31,11 +31,36 @@ function listar() {
   }
 }
 
-listar()
-crearTarea("Preparar informe","media")
-crearTarea("ab","baja")
-listar()
+// listar()
+// crearTarea("Preparar informe","media")
+// crearTarea("ab","baja")
+// listar()
 
-let pendientes = contarPendientes()
+// let pendientes = contarPendientes()
 
-console.log(`Tareas pendientes ${pendientes}`);
+// console.log(`Tareas pendientes ${pendientes}`);
+
+
+// renderizar tareas
+const lista = document.querySelector("#lista-tareas");
+
+function renderTareas() {
+  lista.innerHTML = "";
+
+  if (tareas.length === 0) {
+    lista.innerHTML = "<li>No hay tareas. Crea la primera.</li>";
+    return;
+  }
+
+  for (const tarea of tareas) {
+    const li = document.createElement("li");
+    li.textContent = `${tarea.titulo} (${tarea.prioridad})`;
+    li.classList.add("tarea");
+    if (tarea.estado === "completada") {
+      li.classList.add("hecha");
+    }
+    lista.append(li);
+  }
+}
+
+renderTareas();

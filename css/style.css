@@ -33,7 +33,7 @@ footer {
   gap: 16px;
 }
 
-.task-list li {
+.tarea {
   padding: 16px;
   border: 1px solid var(--color-borde);
   border-radius: 8px;
@@ -41,6 +41,8 @@ footer {
   box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
   color: var(--color-texto);
 }
+
+.hecha { text-decoration: line-through; }
 
 /****form****/
 
